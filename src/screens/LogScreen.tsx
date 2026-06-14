@@ -8,6 +8,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import {
   LOCATIONS,
   LOCATION_LABELS,
@@ -151,8 +152,12 @@ export default function LogScreen({ onDone, onCancel }: Props) {
   };
 
   return (
-    <View style={styles.root}>
-      <ScrollView contentContainerStyle={styles.content}>
+    <SafeAreaView style={styles.root} edges={["top", "bottom"]}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+      >
         <Text style={styles.title}>Log headache</Text>
 
         {errors.length > 0 && (
@@ -305,7 +310,7 @@ export default function LogScreen({ onDone, onCancel }: Props) {
           <Text style={styles.secondaryBtnText}>Cancel</Text>
         </Pressable>
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 

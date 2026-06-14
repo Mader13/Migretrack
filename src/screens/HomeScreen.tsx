@@ -8,6 +8,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import {
   filterThisMonth,
   getAverageIntensity,
@@ -78,8 +79,11 @@ export default function HomeScreen({ refreshKey, onLog, onAnalytics }: Props) {
   };
 
   return (
-    <View style={styles.root}>
-      <ScrollView contentContainerStyle={styles.content}>
+    <SafeAreaView style={styles.root} edges={["top", "bottom"]}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.content}
+      >
         <Text style={styles.title}>Headache Tracker</Text>
         <Text style={styles.sectionTitle}>This month</Text>
         <View style={styles.statsGrid}>
@@ -154,7 +158,7 @@ export default function HomeScreen({ refreshKey, onLog, onAnalytics }: Props) {
           <Text style={styles.secondaryBtnText}>Analytics</Text>
         </Pressable>
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 

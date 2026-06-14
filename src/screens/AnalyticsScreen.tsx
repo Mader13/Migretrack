@@ -7,6 +7,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import {
   getAverageIntensity,
   getHeadacheDaysCount,
@@ -46,8 +47,11 @@ export default function AnalyticsScreen({ refreshKey, onBack }: Props) {
   const monthly = getMonthlyBreakdown(episodes);
 
   return (
-    <View style={styles.root}>
-      <ScrollView contentContainerStyle={styles.content}>
+    <SafeAreaView style={styles.root} edges={["top", "bottom"]}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.content}
+      >
         <Text style={styles.title}>Analytics</Text>
 
         {loading ? (
@@ -134,7 +138,7 @@ export default function AnalyticsScreen({ refreshKey, onBack }: Props) {
           <Text style={styles.secondaryBtnText}>Back</Text>
         </Pressable>
       </View>
-    </View>
+    </SafeAreaView>
   );
 }
 
